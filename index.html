@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMMANDER BRIE OS — THE HAIL MARY TRANSMISSION</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000008;font-family:'Inter',sans-serif}
+#root{width:100vw;height:100vh;position:relative}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgba(0,245,255,0.3);border-radius:2px}
+
+.font-orbitron{font-family:'Orbitron',sans-serif}
+.font-space{font-family:'Space Grotesk',sans-serif}
+
+.glass{
+  background:rgba(0,8,40,0.6);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(0,245,255,0.12);
+}
+.glass-purple{
+  background:rgba(20,0,40,0.6);
+  backdrop-filter:blur(24px);
+  border:1px solid rgba(124,58,237,0.2);
+}
+.holo-card{
+  background:linear-gradient(135deg,rgba(0,245,255,0.04),rgba(124,58,237,0.04));
+  border:1px solid rgba(0,245,255,0.15);
+  backdrop-filter:blur(20px);
+  border-radius:12px;
+  position:relative;
+  overflow:hidden;
+}
+.holo-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,245,255,0.6),transparent);
+}
+
+.glow-cyan{box-shadow:0 0 20px rgba(0,245,255,0.25),0 0 60px rgba(0,245,255,0.08)}
+.glow-purple{box-shadow:0 0 20px rgba(124,58,237,0.3),0 0 60px rgba(124,58,237,0.1)}
+.glow-gold{box-shadow:0 0 20px rgba(245,158,11,0.3),0 0 60px rgba(245,158,11,0.1)}
+.text-cyan{color:#00f5ff}
+.text-purple{color:#a78bfa}
+.text-glow{text-shadow:0 0 20px rgba(0,245,255,0.7),0 0 40px rgba(0,245,255,0.3)}
+.text-glow-white{text-shadow:0 0 20px rgba(255,255,255,0.5),0 0 60px rgba(255,255,255,0.2)}
+.text-glow-purple{text-shadow:0 0 20px rgba(167,139,250,0.8),0 0 40px rgba(124,58,237,0.4)}
+.text-glow-gold{text-shadow:0 0 20px rgba(245,158,11,0.8),0 0 40px rgba(245,158,11,0.4)}
+
+@keyframes pulse-glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes breathe-ring{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spin-rev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes flicker{0%,89%,91%,100%{opacity:1}90%{opacity:.3}92%{opacity:.8}}
+@keyframes slide-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slide-down{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes scale-in{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes letter-appear{from{opacity:0;transform:translateY(20px) scale(0.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes constellation-draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes core-pulse{0%,100%{box-shadow:0 0 40px rgba(0,245,255,0.4),0 0 80px rgba(0,245,255,0.15),0 0 120px rgba(0,245,255,0.05)}50%{box-shadow:0 0 60px rgba(0,245,255,0.7),0 0 120px rgba(0,245,255,0.3),0 0 200px rgba(0,245,255,0.1)}}
+@keyframes signal-scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes glitch{0%,100%{transform:translate(0);filter:none}20%{transform:translate(-2px,1px);filter:hue-rotate(90deg)}40%{transform:translate(2px,-1px);filter:hue-rotate(180deg)}60%{transform:translate(-1px,2px);filter:hue-rotate(270deg)}80%{transform:translate(1px,-2px);filter:none}}
+@keyframes neon-flicker{0%,19%,21%,23%,25%,54%,56%,100%{text-shadow:0 0 10px #ff2d55,0 0 20px #ff2d55,0 0 40px #ff2d55}20%,24%,55%{text-shadow:none}}
+@keyframes expand-ring{0%{transform:scale(1);opacity:0.8}100%{transform:scale(3);opacity:0}}
+@keyframes data-stream{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+@keyframes orbit-1{from{transform:rotate(var(--sa)) translateX(var(--r)) rotate(calc(var(--sa) * -1))}to{transform:rotate(calc(var(--sa) + 360deg)) translateX(var(--r)) rotate(calc((var(--sa) + 360deg) * -1))}}
+@keyframes star-birth{0%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes meditation-breathe{0%,100%{transform:scale(1);opacity:0.4}50%{transform:scale(1.4);opacity:0.9}}
+@keyframes energy-fill{from{width:0}to{width:var(--target-width)}}
+@keyframes ripple{0%{transform:scale(1);opacity:1}100%{transform:scale(4);opacity:0}}
+
+.animate-pulse-glow{animation:pulse-glow 2s ease-in-out infinite}
+.animate-float{animation:float 5s ease-in-out infinite}
+.animate-spin-slow{animation:spin-slow 30s linear infinite}
+.animate-spin-rev{animation:spin-rev 20s linear infinite}
+.animate-twinkle{animation:twinkle 3s ease-in-out infinite}
+.animate-flicker{animation:flicker 8s linear infinite}
+.animate-core-pulse{animation:core-pulse 3s ease-in-out infinite}
+.animate-breathe-ring{animation:breathe-ring 4s ease-in-out infinite}
+
+.section-scroll{overflow-y:auto;overflow-x:hidden;height:100%}
+.btn-primary{
+  background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(124,58,237,0.15));
+  border:1px solid rgba(0,245,255,0.4);
+  color:#00f5ff;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:10px 24px;
+  border-radius:4px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg,rgba(0,245,255,0.3),rgba(124,58,237,0.3));
+  box-shadow:0 0 20px rgba(0,245,255,0.3);
+  transform:translateY(-1px);
+}
+.input-holo{
+  background:rgba(0,20,40,0.8);
+  border:1px solid rgba(0,245,255,0.2);
+  color:#e2e8f0;
+  font-family:'Space Grotesk',sans-serif;
+  border-radius:6px;
+  padding:10px 16px;
+  width:100%;
+  outline:none;
+  font-size:14px;
+  transition:border-color 0.3s;
+}
+.input-holo:focus{border-color:rgba(0,245,255,0.6);box-shadow:0 0 15px rgba(0,245,255,0.1)}
+.input-holo::placeholder{color:rgba(226,232,240,0.3)}
+textarea.input-holo{resize:vertical;min-height:120px;line-height:1.6}
+
+.daoist-mode body,.daoist-mode .glass{border-color:rgba(255,45,85,0.3)!important}
+</style>
+</head>
+<body>
+<div id="root"><div style="position:fixed;inset:0;background:#000008;display:flex;align-items:center;justify-content:center"><div style="width:40px;height:40px;border:2px solid rgba(0,245,255,0.3);border-top-color:#00f5ff;border-radius:50%;animation:spin-slow 1s linear infinite"></div></div></div>
+
+<script type="text/babel">
+const{useState,useEffect,useRef,useCallback,useMemo}=React;
+
+// ═══════════════════════════════════════════════
+// DATA CONSTANTS
+// ═══════════════════════════════════════════════
+
+const TRANSMISSIONS=[
+  // AI & Intelligence
+  {id:1,text:"Technology without humanity becomes noise.",cat:"AI & INTELLIGENCE"},
+  {id:2,text:"Artificial intelligence is not a replacement. It is a reflection of us.",cat:"AI & INTELLIGENCE"},
+  {id:3,text:"The most dangerous AI is not superintelligent — it's a system that cannot explain itself.",cat:"AI & INTELLIGENCE"},
+  {id:4,text:"Intelligence is not computation. Intelligence is pattern recognition married to purpose.",cat:"AI & INTELLIGENCE"},
+  {id:5,text:"The machine learns faster. But wisdom still belongs to those who ask better questions.",cat:"AI & INTELLIGENCE"},
+  {id:6,text:"AI does not think. It correlates. The difference is civilization.",cat:"AI & INTELLIGENCE"},
+  {id:7,text:"Every AI system encodes the values of its creators. Choose those values wisely.",cat:"AI & INTELLIGENCE"},
+  {id:8,text:"Machine learning is not intelligence. It is the archaeology of human decisions.",cat:"AI & INTELLIGENCE"},
+  {id:9,text:"The future of AI is not artificial. It is augmented.",cat:"AI & INTELLIGENCE"},
+  // Search
+  {id:10,text:"If knowledge is not indexed, does it exist?",cat:"SEARCH & DISCOVERY"},
+  {id:11,text:"The search engine does not find answers. It ranks approximations of truth.",cat:"SEARCH & DISCOVERY"},
+  {id:12,text:"To be found is to matter. To be indexed is to exist.",cat:"SEARCH & DISCOVERY"},
+  {id:13,text:"Search is the infrastructure of civilization's memory.",cat:"SEARCH & DISCOVERY"},
+  {id:14,text:"Every algorithm that ranks knowledge shapes what the world knows next.",cat:"SEARCH & DISCOVERY"},
+  {id:15,text:"The query is the question. The ranking is the answer. Both can lie.",cat:"SEARCH & DISCOVERY"},
+  {id:16,text:"Discovery is the intersection of intent and architecture.",cat:"SEARCH & DISCOVERY"},
+  {id:17,text:"What surfaces first is what shapes reality for most people.",cat:"SEARCH & DISCOVERY"},
+  {id:18,text:"Semantic search is not search. It is meaning retrieval.",cat:"SEARCH & DISCOVERY"},
+  // Vectors
+  {id:19,text:"In semantic space, meaning becomes geometry.",cat:"VECTOR SYSTEMS"},
+  {id:20,text:"Cosine similarity is how machines understand context.",cat:"VECTOR SYSTEMS"},
+  {id:21,text:"The vector is the fingerprint of thought.",cat:"VECTOR SYSTEMS"},
+  {id:22,text:"Embeddings transform language into cartography.",cat:"VECTOR SYSTEMS"},
+  {id:23,text:"Every word is a coordinate in conceptual space.",cat:"VECTOR SYSTEMS"},
+  {id:24,text:"The nearest neighbor of truth is usually not obvious.",cat:"VECTOR SYSTEMS"},
+  {id:25,text:"Knowledge graphs are the neural pathways of civilization.",cat:"VECTOR SYSTEMS"},
+  {id:26,text:"In the space of ideas, proximity determines influence.",cat:"VECTOR SYSTEMS"},
+  {id:27,text:"Vector search does not match words. It finds meaning.",cat:"VECTOR SYSTEMS"},
+  // Leadership
+  {id:28,text:"Leadership is not authority. It is the courage to build what others cannot yet see.",cat:"LEADERSHIP"},
+  {id:29,text:"The best leaders do not command direction. They architect environments where people discover it.",cat:"LEADERSHIP"},
+  {id:30,text:"Communities outlive algorithms.",cat:"LEADERSHIP"},
+  {id:31,text:"True leadership builds capability, not dependency.",cat:"LEADERSHIP"},
+  {id:32,text:"A builder's first product is always the team.",cat:"LEADERSHIP"},
+  {id:33,text:"Vision without execution is astronomy. Execution without vision is labor.",cat:"LEADERSHIP"},
+  {id:34,text:"The leaders who matter most are those who build systems that outlast them.",cat:"LEADERSHIP"},
+  {id:35,text:"Authority is granted. Influence is earned. Impact is built.",cat:"LEADERSHIP"},
+  {id:36,text:"You can manage systems. You can only lead people.",cat:"LEADERSHIP"},
+  // Consciousness
+  {id:37,text:"Consciousness may be the universe's way of knowing itself.",cat:"CONSCIOUSNESS"},
+  {id:38,text:"The self is not a location. It is a process.",cat:"CONSCIOUSNESS"},
+  {id:39,text:"Awareness is the meta-skill that unlocks every other skill.",cat:"CONSCIOUSNESS"},
+  {id:40,text:"We do not think thoughts. We are the space in which thoughts arise.",cat:"CONSCIOUSNESS"},
+  {id:41,text:"Perception is not passive. It is a creative act.",cat:"CONSCIOUSNESS"},
+  {id:42,text:"The observer changes what is observed. This is not physics. This is life.",cat:"CONSCIOUSNESS"},
+  {id:43,text:"Memory is not the past. It is the past as reconstructed now.",cat:"CONSCIOUSNESS"},
+  {id:44,text:"Attention is the original artificial intelligence.",cat:"CONSCIOUSNESS"},
+  {id:45,text:"To be awake is to be continuously choosing.",cat:"CONSCIOUSNESS"},
+  // Systems
+  {id:46,text:"Every system optimizes for something. Make sure it is what you intended.",cat:"SYSTEMS THINKING"},
+  {id:47,text:"Complex systems fail in complex ways. Simple systems fail in predictable ways.",cat:"SYSTEMS THINKING"},
+  {id:48,text:"The bottleneck is never where you think it is.",cat:"SYSTEMS THINKING"},
+  {id:49,text:"A system that cannot explain itself cannot improve itself.",cat:"SYSTEMS THINKING"},
+  {id:50,text:"Feedback loops are the heartbeat of intelligent systems.",cat:"SYSTEMS THINKING"},
+  {id:51,text:"You cannot change a system from outside it. You must become part of it first.",cat:"SYSTEMS THINKING"},
+  {id:52,text:"Emergence is not magic. It is complexity expressing itself.",cat:"SYSTEMS THINKING"},
+  {id:53,text:"The map is not the territory. But the map still shapes the journey.",cat:"SYSTEMS THINKING"},
+  {id:54,text:"Every structure is a frozen decision. Question your structures.",cat:"SYSTEMS THINKING"},
+  // Humanity
+  {id:55,text:"Technology serves humanity best when it amplifies connection, not replaces it.",cat:"HUMANITY"},
+  {id:56,text:"The most human skill in the age of AI is asking the right question.",cat:"HUMANITY"},
+  {id:57,text:"Empathy is not a soft skill. It is a survival skill.",cat:"HUMANITY"},
+  {id:58,text:"Human attention is the resource every algorithm competes for.",cat:"HUMANITY"},
+  {id:59,text:"We are not users of technology. We are co-authors of it.",cat:"HUMANITY"},
+  {id:60,text:"The digital and physical worlds are not separate. They are layers.",cat:"HUMANITY"},
+  {id:61,text:"Humanity's greatest invention is collaboration at scale.",cat:"HUMANITY"},
+  {id:62,text:"The future is not something that happens to us. It is something we architect.",cat:"HUMANITY"},
+  {id:63,text:"Being human is not a flaw in the system. It is the system's purpose.",cat:"HUMANITY"},
+  // Future
+  {id:64,text:"Some systems process data. Others shape civilizations.",cat:"FUTURE CIVILIZATION"},
+  {id:65,text:"The future rewards original thinkers.",cat:"FUTURE CIVILIZATION"},
+  {id:66,text:"Civilization is infrastructure plus culture plus time.",cat:"FUTURE CIVILIZATION"},
+  {id:67,text:"The cities of tomorrow will be built of data, not concrete.",cat:"FUTURE CIVILIZATION"},
+  {id:68,text:"Every great civilization was once someone's radical idea.",cat:"FUTURE CIVILIZATION"},
+  {id:69,text:"The measure of a civilization is what it chooses to remember.",cat:"FUTURE CIVILIZATION"},
+  {id:70,text:"Digital civilization is the fastest evolving complex system in history.",cat:"FUTURE CIVILIZATION"},
+  {id:71,text:"We are the first generation that builds civilizations faster than we understand them.",cat:"FUTURE CIVILIZATION"},
+  {id:72,text:"Infrastructure is destiny. Build it for the world you want to exist.",cat:"FUTURE CIVILIZATION"},
+  // Creativity
+  {id:73,text:"Creativity is not inspiration. It is pattern synthesis under constraints.",cat:"CREATIVITY"},
+  {id:74,text:"The most creative act is asking a question nobody thought to ask.",cat:"CREATIVITY"},
+  {id:75,text:"Original thought is not invention. It is recombination at depth.",cat:"CREATIVITY"},
+  {id:76,text:"Creativity lives at the intersection of disciplines.",cat:"CREATIVITY"},
+  {id:77,text:"A system that cannot surprise itself cannot innovate.",cat:"CREATIVITY"},
+  {id:78,text:"The creative act is an act of defiance against the expected.",cat:"CREATIVITY"},
+  {id:79,text:"Every creative breakthrough begins with a violation of category.",cat:"CREATIVITY"},
+  {id:80,text:"Constraints do not limit creativity. They define its direction.",cat:"CREATIVITY"},
+  {id:81,text:"The most powerful tool for creativity is a well-curated information diet.",cat:"CREATIVITY"},
+  // Digital Evolution
+  {id:82,text:"We are not entering the digital age. We are already inside it.",cat:"DIGITAL EVOLUTION"},
+  {id:83,text:"Every company is becoming a technology company whether they recognize it or not.",cat:"DIGITAL EVOLUTION"},
+  {id:84,text:"Digital transformation is not about technology. It is about permission.",cat:"DIGITAL EVOLUTION"},
+  {id:85,text:"Data is not the new oil. Oil runs out. Data compounds.",cat:"DIGITAL EVOLUTION"},
+  {id:86,text:"The algorithm is the new editor. The feed is the new newspaper.",cat:"DIGITAL EVOLUTION"},
+  {id:87,text:"Attention, not currency, is the scarce resource of digital civilization.",cat:"DIGITAL EVOLUTION"},
+  {id:88,text:"Every analog system is a digital system waiting to be unlocked.",cat:"DIGITAL EVOLUTION"},
+  {id:89,text:"Platforms are not products. They are ecosystems with rules.",cat:"DIGITAL EVOLUTION"},
+  {id:90,text:"The velocity of digital change is not slowing. Most humans are.",cat:"DIGITAL EVOLUTION"},
+  // Rebellion
+  {id:91,text:"The most dangerous question is: why does this have to be this way?",cat:"REBELLION"},
+  {id:92,text:"Disruption is not destruction. It is substitution by something better.",cat:"REBELLION"},
+  {id:93,text:"Question the defaults. Most of them were set by people who are no longer here.",cat:"REBELLION"},
+  {id:94,text:"Independence is not isolation. It is the freedom to choose your dependencies.",cat:"REBELLION"},
+  {id:95,text:"The future belongs to the contrarians who turned out to be right.",cat:"REBELLION"},
+  {id:96,text:"Every revolution begins as a minority position.",cat:"REBELLION"},
+  {id:97,text:"Conformity is efficient. Originality is powerful.",cat:"REBELLION"},
+  {id:98,text:"The best ideas look wrong until they suddenly look obvious.",cat:"REBELLION"},
+  // Discipline
+  {id:99,text:"Discipline is choosing the difficult thing that future you will be grateful for.",cat:"DISCIPLINE"},
+  {id:100,text:"Focus is the competitive advantage nobody talks about.",cat:"DISCIPLINE"},
+  {id:101,text:"Every system of excellence is a system of ruthless prioritization.",cat:"DISCIPLINE"},
+  {id:102,text:"Consistency beats intensity. Always.",cat:"DISCIPLINE"},
+  {id:103,text:"The compounding of daily discipline is the secret to extraordinary results.",cat:"DISCIPLINE"},
+  {id:104,text:"What you practice daily is what you become permanently.",cat:"DISCIPLINE"},
+  {id:105,text:"Deep work is the superpower of the attention economy.",cat:"DISCIPLINE"},
+  {id:106,text:"The mind that can direct its attention can direct its destiny.",cat:"DISCIPLINE"},
+  {id:107,text:"Attention is the original form of respect — for yourself and others.",cat:"DISCIPLINE"},
+];
+
+const CREW_SIGNALS=[
+  {node:"INDIA NODE",coords:"28.6°N, 77.2°E",sender:"Aditya K.",msg:"You taught us to think beyond rankings. You built engineers, not technicians. The signal you sent still propagates."},
+  {node:"BALI NODE",coords:"8.4°S, 115.2°E",sender:"DMSS Community",msg:"You didn't build a company. You built believers. Every year in Bali is proof that communities outlive algorithms."},
+  {node:"LONDON NODE",coords:"51.5°N, 0.1°W",sender:"European SEO Guild",msg:"When AI changed everything, we had already been prepared. That was your work, years before anyone else saw it coming."},
+  {node:"SYDNEY NODE",coords:"33.9°S, 151.2°E",sender:"Pacific Digital Network",msg:"The ocean between us never felt like distance inside your community. You architected belonging at scale."},
+  {node:"SINGAPORE NODE",coords:"1.3°N, 103.8°E",sender:"SEA Operations Hub",msg:"You showed us that systems thinking and humanity are not opposites — they are the same signal at different frequencies."},
+  {node:"NEW YORK NODE",coords:"40.7°N, 74.0°W",sender:"North American Signal",msg:"While others were debating AI, you were already building frameworks for a world that hadn't arrived yet."},
+  {node:"TORONTO NODE",coords:"43.7°N, 79.4°W",sender:"Canopy Digital",msg:"Your GEO framework was the map we needed in unmapped territory. The compass still points true."},
+  {node:"AMSTERDAM NODE",coords:"52.4°N, 4.9°E",sender:"European Technical Guild",msg:"Engineering + creativity + community. That is the formula you cracked. It scales across every timezone."},
+  {node:"TOKYO NODE",coords:"35.7°N, 139.7°E",sender:"Asia Pacific Intelligence",msg:"Precision and vision. That is what they will remember about this era — and about the founder who defined it."},
+  {node:"DUBAI NODE",coords:"25.2°N, 55.3°E",sender:"Middle East Node",msg:"Across every time zone, the signal you sent is still being received. Happy Birthday, Commander."},
+];
+
+const MILESTONES=[
+  {year:"2015",title:"White Light Digital Founded",desc:"Founded as an anti-agency SEO engineering company. The premise was radical: SEO is systems design, not tactics. A new category was born.",icon:"◈",color:"#00f5ff"},
+  {year:"2017",title:"DMSS Bali Launched",desc:"The elite gathering for SEO operators, engineers, and digital nomads. A global community born from a shared philosophy. Bali became the coordinates of a movement.",icon:"◉",color:"#7c3aed"},
+  {year:"2019",title:"The Vector Shift",desc:"Early recognition that the future of search was semantic, not syntactic. While others debated keywords, early investments were made into understanding embedding architectures.",icon:"◆",color:"#10b981"},
+  {year:"2021",title:"Golden Links Intelligence",desc:"Launch of machine-learning-powered backlink intelligence systems. The convergence of link graphs and neural models — years ahead of the mainstream conversation.",icon:"★",color:"#f59e0b"},
+  {year:"2023",title:"GEO Research Begins",desc:"Pioneering research into Generative Engine Optimization — understanding how LLMs cite, recall, and surface information. A new discipline was being named.",icon:"◇",color:"#ec4899"},
+  {year:"2024",title:"AI Citation Engineering",desc:"Reverse engineering how large language models form citations and surface authorities. The first systematic framework for LLM search optimization.",icon:"◎",color:"#8b5cf6"},
+  {year:"2025",title:"Vector Architecture Era",desc:"Deep work on semantic vector systems, cosine similarity architectures, and the future of knowledge retrieval. The architecture of thought, made systematic.",icon:"⬡",color:"#34d399"},
+];
+
+const FUTURE_RECORDS=[
+  {id:"WLD-2045-001",title:"The Moreau Method: How One Operator Predicted the GEO Revolution",content:"Historical records from 2023–2025 document Brie Moreau's systematic deconstruction of LLM citation mechanics, years before the field formalized. The Moreau Method became the foundation for modern GEO architecture.",cat:"CITATION ENGINEERING",level:"HISTORICAL SIGNIFICANCE: TIER 1"},
+  {id:"WLD-2045-007",title:"DMSS: The Community That Built the Bridge",content:"Analysis of the DMSS network identifies it as the primary propagation node through which vector search knowledge spread into practitioner communities. A community, not a platform, changed the field.",cat:"COMMUNITY SYSTEMS",level:"SOCIOLOGICAL IMPACT: HIGH"},
+  {id:"WLD-2045-013",title:"White Light Digital: The Anti-Agency That Became the Blueprint",content:"What began as a counter-cultural SEO operation in 2015 became the template for engineering-first digital intelligence firms. The anti-agency posture proved prescient.",cat:"ORGANIZATIONAL DESIGN",level:"INDUSTRY INFLUENCE: FOUNDATIONAL"},
+  {id:"WLD-2045-019",title:"GEO and the Democratization of AI Discoverability",content:"The generative engine optimization frameworks developed between 2023–2026 are now studied as the first systematic response to AI-mediated knowledge gatekeeping. Moreau's early papers are canonical.",cat:"KNOWLEDGE SYSTEMS",level:"ACADEMIC CITATION: TIER 1"},
+  {id:"WLD-2045-024",title:"Vector Search and the Architecture of Meaning",content:"Technical analysis confirms that early adoption of semantic vector systems by White Light Digital gave clients a compounding advantage in AI-indexed environments that persists to this day.",cat:"TECHNICAL SYSTEMS",level:"COMPETITIVE ADVANTAGE: DOCUMENTED"},
+  {id:"WLD-2045-031",title:"Bali as a Coordinate: How One Location Became a Global Signal",content:"Geographic analysis reveals Bali's emergence as a hub for independent digital intelligence operators correlates directly with DMSS inception. A timezone became a movement, a movement became a civilization.",cat:"GLOBAL NETWORKS",level:"GEOGRAPHIC INFLUENCE: SIGNIFICANT"},
+];
+
+const MEMORY_STARS_DATA=[
+  {id:1,x:18,y:22,size:3.5,color:"#00f5ff",memory:"The founding moment: choosing to be an engineering company in an industry that called itself creative. The bet that systems thinking would outlast tactics.",type:"founding"},
+  {id:2,x:35,y:55,size:2.8,color:"#7c3aed",memory:"First DMSS Bali — a small gathering of digital nomads who understood that independence was an architecture, not a lifestyle choice.",type:"community"},
+  {id:3,x:72,y:18,size:3,color:"#f59e0b",memory:"The algorithm shift of 2019. The team rebuilt everything in 72 hours. No panic. Pure systems thinking under pressure.",type:"resilience"},
+  {id:4,x:55,y:75,size:4,color:"#ec4899",memory:"The night someone said 'you didn't teach me SEO, you taught me how to think.' That sentence changed the direction of everything.",type:"philosophy"},
+  {id:5,x:82,y:42,size:2.5,color:"#10b981",memory:"Golden Links: the first time machine learning and link intelligence merged into something that felt genuinely new. A product that thought.",type:"innovation"},
+  {id:6,x:25,y:80,size:2,color:"#a78bfa",memory:"Reading the early LLM papers and recognizing, immediately, that search was about to change permanently. Acting on that recognition before the crowd.",type:"vision"},
+  {id:7,x:60,y:30,size:3.2,color:"#00f5ff",memory:"The GEO framework taking shape on a whiteboard in Bali. The moment a scattered intuition became a system. A discipline was being named.",type:"creation"},
+  {id:8,x:40,y:10,size:2.2,color:"#f59e0b",memory:"DMSS growing beyond expectations. The realization that you had not built a conference — you had built a nervous system for an industry.",type:"community"},
+  {id:9,x:90,y:65,size:2.7,color:"#7c3aed",memory:"The first client who came not for rankings but for understanding. The market had caught up to the philosophy.",type:"milestone"},
+  {id:10,x:15,y:45,size:3.8,color:"#ec4899",memory:"The cosine similarity breakthrough — understanding that semantic proximity in vector space was the new link authority. Publishing it before anyone else.",type:"innovation"},
+  {id:11,x:68,y:88,size:2.3,color:"#34d399",memory:"A student from India writing to say that DMSS changed not just their career but their understanding of what intelligence means. One signal, one life.",type:"impact"},
+  {id:12,x:48,y:52,size:5,color:"#00f5ff",memory:"The moment White Light became undeniable. The question was no longer if AI would reshape search — but who had already built for it. The answer was already out there.",type:"recognition"},
+  {id:13,x:78,y:10,size:2,color:"#8b5cf6",memory:"Bali, 2023. The room filled with people who had come specifically because of the vector search track. The future had arrived in a room full of practitioners.",type:"milestone"},
+  {id:14,x:8,y:65,size:2.6,color:"#f97316",memory:"The late night writing session that became the first GEO white paper. The document that named the field before the field knew its own name.",type:"creation"},
+  {id:15,x:55,y:18,size:2.9,color:"#00f5ff",memory:"A decade of building, compressing into a single realization: you did not build a company. You built a point of view that companies formed around.",type:"legacy"},
+];
+
+const WHISPER_TEXTS=["Silence is where systems reveal themselves.","Clarity emerges beyond the noise.","The answer was always in the question.","Intelligence is not speed. It is depth.","Everything complex was once simple, misunderstood.","The present moment is the only place where creation happens.","What you resist, you cannot understand. What you understand, you can transform.","Rest is not the absence of work. It is the space where insight arrives.","The universe is not indifferent. It is patient.","You are not a node in a network. You are a network, temporarily embodied."];
+
+const SECTIONS=[
+  {id:'mission',label:'Mission Control',icon:'◈',orbit:1,startAngle:0,color:'#00f5ff',desc:'Daily missions & galactic productivity'},
+  {id:'signals',label:'Signal Library',icon:'◉',orbit:1,startAngle:120,color:'#a78bfa',desc:'107 intercepted philosophy transmissions'},
+  {id:'crew',label:'Crew Signals',icon:'◎',orbit:1,startAngle:240,color:'#06b6d4',desc:'Global transmissions from Earth nodes'},
+  {id:'legacy',label:'Legacy Archive',icon:'◆',orbit:2,startAngle:0,color:'#f59e0b',desc:'Holographic historical milestones'},
+  {id:'vector',label:'VectorCore Engine',icon:'⬡',orbit:2,startAngle:90,color:'#10b981',desc:'3D neural intelligence visualization'},
+  {id:'memory',label:'Memory Constellation',icon:'★',orbit:2,startAngle:180,color:'#ec4899',desc:'Interactive galaxy of memories'},
+  {id:'meditation',label:'Deep Space Meditation',icon:'◯',orbit:2,startAngle:270,color:'#8b5cf6',desc:'Cosmic meditation chamber'},
+  {id:'echoes',label:'Future Echoes',icon:'◇',orbit:3,startAngle:0,color:'#f97316',desc:'Year 2045 historical archive'},
+  {id:'log',label:"Captain's Log",icon:'▣',orbit:3,startAngle:120,color:'#a78bfa',desc:'Idea vault & cosmic journal'},
+  {id:'consciousness',label:'Consciousness Engine',icon:'◬',orbit:3,startAngle:240,color:'#34d399',desc:'The evolving universe responds'},
+];
+
+const ORBIT_RADII={1:130,2:205,3:285};
+const ORBIT_SPEEDS={1:28,2:45,3:65};
+
+// ═══════════════════════════════════════════════
+// AUDIO ENGINE
+// ═══════════════════════════════════════════════
+let audioCtx=null;let masterGain=null;let audioStarted=false;
+function initAudio(){
+  if(audioStarted)return;
+  try{
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    masterGain=audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0,audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.25,audioCtx.currentTime+4);
+    masterGain.connect(audioCtx.destination);
+    // Deep drone
+    const drone=audioCtx.createOscillator();
+    drone.type='sine';drone.frequency.value=55;
+    const dg=audioCtx.createGain();dg.gain.value=0.18;
+    drone.connect(dg);dg.connect(masterGain);drone.start();
+    // Pad oscillators
+    [[220,0.03],[221.2,0.025],[329.6,0.015],[330.5,0.012],[440,0.008]].forEach(([f,g])=>{
+      const o=audioCtx.createOscillator();o.type='sine';o.frequency.value=f;
+      const og=audioCtx.createGain();og.gain.value=g;
+      o.connect(og);og.connect(masterGain);o.start();
+    });
+    // Shimmer
+    const sh=audioCtx.createOscillator();sh.type='sine';sh.frequency.value=1760;
+    const sg=audioCtx.createGain();sg.gain.value=0.004;
+    const lfo=audioCtx.createOscillator();lfo.type='sine';lfo.frequency.value=0.3;
+    const lg=audioCtx.createGain();lg.gain.value=0.003;
+    lfo.connect(lg);lg.connect(sg.gain);lfo.start();
+    sh.connect(sg);sg.connect(masterGain);sh.start();
+    audioStarted=true;
+  }catch(e){}
+}
+function playClick(){
+  if(!audioCtx)return;
+  try{
+    const o=audioCtx.createOscillator();o.type='sine';
+    o.frequency.setValueAtTime(880,audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(440,audioCtx.currentTime+0.08);
+    const g=audioCtx.createGain();g.gain.setValueAtTime(0.08,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.08);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.08);
+  }catch(e){}
+}
+function playReveal(){
+  if(!audioCtx)return;
+  try{
+    [[523.25,0],[659.25,0.15],[783.99,0.3],[1046.5,0.5]].forEach(([f,t])=>{
+      const o=audioCtx.createOscillator();o.type='sine';o.frequency.value=f;
+      const g=audioCtx.createGain();g.gain.setValueAtTime(0,audioCtx.currentTime+t);
+      g.gain.linearRampToValueAtTime(0.1,audioCtx.currentTime+t+0.1);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+t+1.5);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+1.5);
+    });
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════════════
+// STAR FIELD CANVAS
+// ═══════════════════════════════════════════════
+const StarField=({intensity=1,daoistMode=false})=>{
+  const canvasRef=useRef(null);
+  const mouseRef=useRef({x:0,y:0});
+  const starsRef=useRef([]);
+  useEffect(()=>{
+    const canvas=canvasRef.current;if(!canvas)return;
+    const resize=()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;};
+    resize();
+    starsRef.current=Array.from({length:1800},()=>({
+      x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+      size:Math.random()*2.2+0.2,
+      opacity:Math.random()*0.7+0.15,
+      speed:Math.random()*0.15+0.02,
+      twinkleRate:Math.random()*0.04+0.01,
+      twinkleOffset:Math.random()*Math.PI*2,
+      parallax:Math.random()*0.04,
+      hue:Math.random()<0.05?'cyan':Math.random()<0.03?'purple':'white',
+    }));
+    let t=0;let raf;
+    const ctx=canvas.getContext('2d');
+    const draw=()=>{
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      t+=0.012;
+      starsRef.current.forEach(s=>{
+        const tw=s.opacity*(0.5+0.5*Math.sin(t*s.twinkleRate*80+s.twinkleOffset));
+        const px=(mouseRef.current.x-canvas.width/2)*s.parallax;
+        const py=(mouseRef.current.y-canvas.height/2)*s.parallax;
+        let col=daoistMode?`rgba(255,45,85,${tw})`:`rgba(255,255,255,${tw*intensity})`;
+        if(!daoistMode&&s.hue==='cyan')col=`rgba(0,245,255,${tw*intensity*0.6})`;
+        if(!daoistMode&&s.hue==='purple')col=`rgba(167,139,250,${tw*intensity*0.5})`;
+        ctx.beginPath();ctx.arc(s.x+px,s.y+py,s.size,0,Math.PI*2);
+        ctx.fillStyle=col;ctx.fill();
+      });
+      raf=requestAnimationFrame(draw);
+    };
+    draw();
+    const mm=e=>{mouseRef.current={x:e.clientX,y:e.clientY}};
+    window.addEventListener('mousemove',mm);window.addEventListener('resize',resize);
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('mousemove',mm);window.removeEventListener('resize',resize);};
+  },[intensity,daoistMode]);
+  return <canvas ref={canvasRef} style={{position:'fixed',inset:0,zIndex:0,pointerEvents:'none'}}/>;
+};
+
+// ═══════════════════════════════════════════════
+// OPENING SEQUENCE
+// ═══════════════════════════════════════════════
+const MESSAGES=[
+  {text:"UNKNOWN SIGNAL DETECTED…",mono:true,delay:800},
+  {text:"Decrypting transmission…",mono:false,delay:2600},
+  {text:"WLDM Neural Archive Accessed…",mono:true,delay:4400},
+  {text:"Commander Presence Confirmed.",mono:false,delay:6200},
+  {text:"Brie Moreau.",mono:true,big:true,delay:8000},
+  {text:"This event occurs once per orbit.",mono:false,delay:10200},
+  {text:"Today… the system remembers.",mono:false,delay:12200},
+];
+
+const OpeningSequence=({onComplete})=>{
+  const[phase,setPhase]=useState(0);
+  const[showReveal,setShowReveal]=useState(false);
+  const[showBirthday,setShowBirthday]=useState(false);
+  const[showEnter,setShowEnter]=useState(false);
+  const[birthdayLetters,setBirthdayLetters]=useState([]);
+  const[visibleMsgs,setVisibleMsgs]=useState([]);
+  const birthdayText="HAPPY BIRTHDAY COMMANDER";
+
+  useEffect(()=>{
+    MESSAGES.forEach((m,i)=>{
+      setTimeout(()=>setVisibleMsgs(prev=>[...prev,i]),m.delay);
+    });
+    setTimeout(()=>{setShowReveal(true);playReveal();},14200);
+    setTimeout(()=>{
+      setShowBirthday(true);
+      birthdayText.split('').forEach((_,i)=>{
+        setTimeout(()=>setBirthdayLetters(prev=>[...prev,i]),i*60);
+      });
+    },15500);
+    setTimeout(()=>setShowEnter(true),18500);
+  },[]);
+
+  const handleEnter=()=>{playClick();onComplete();};
+
+  return(
+    <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'radial-gradient(ellipse at center,#050820 0%,#000008 70%)'}}>
+      <StarField intensity={0.4}/>
+      {showReveal&&(
+        <div style={{position:'absolute',inset:0,pointerEvents:'none'}}>
+          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'600px',height:'600px',borderRadius:'50%',background:'radial-gradient(ellipse,rgba(0,245,255,0.06) 0%,transparent 70%)',animation:'breathe-ring 4s ease-in-out infinite'}}/>
+          <svg style={{position:'absolute',inset:0,width:'100%',height:'100%',opacity:0.15}} viewBox="0 0 1200 800">
+            {[[150,200,600,400],[350,100,600,400],[900,200,600,400],[200,600,600,400],[1000,600,600,400],[500,50,600,400],[700,750,600,400]].map(([x1,y1,x2,y2],i)=>(
+              <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#00f5ff" strokeWidth="0.5" style={{animation:`constellation-draw 2s ease ${i*0.2}s both`}}/>
+            ))}
+          </svg>
+        </div>
+      )}
+
+      <div style={{position:'relative',zIndex:10,display:'flex',flexDirection:'column',alignItems:'center',gap:'16px',marginBottom:showBirthday?'200px':'0',transition:'margin 1s ease'}}>
+        {MESSAGES.map((m,i)=>(
+          <div key={i} style={{opacity:visibleMsgs.includes(i)?1:0,transform:visibleMsgs.includes(i)?'translateY(0)':'translateY(20px)',transition:'all 0.8s ease',fontFamily:m.mono?'Orbitron,sans-serif':'Space Grotesk,sans-serif',fontSize:m.big?'28px':'13px',color:m.big?'#00f5ff':'rgba(226,232,240,0.7)',letterSpacing:m.mono?'4px':'1px',textAlign:'center',textShadow:m.big?'0 0 20px rgba(0,245,255,0.8),0 0 40px rgba(0,245,255,0.4)':'none'}}>
+            {m.text}
+          </div>
+        ))}
+      </div>
+
+      {showBirthday&&(
+        <div style={{position:'absolute',display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'4px',maxWidth:'900px',padding:'0 20px',zIndex:10}}>
+          {"HAPPY BIRTHDAY COMMANDER".split('').map((l,i)=>(
+            <span key={i} style={{fontFamily:'Orbitron,sans-serif',fontSize:'clamp(20px,4vw,52px)',fontWeight:900,color:'#ffffff',textShadow:'0 0 20px rgba(255,255,255,0.8),0 0 40px rgba(0,245,255,0.5),0 0 80px rgba(0,245,255,0.2)',opacity:birthdayLetters.includes(i)?1:0,transform:birthdayLetters.includes(i)?'translateY(0) scale(1)':'translateY(30px) scale(0.5)',display:'inline-block',transition:'all 0.5s cubic-bezier(0.34,1.56,0.64,1)',letterSpacing:'2px',whiteSpace:l===' '?'pre':undefined}}>
+              {l===' '?' ':l}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {showEnter&&(
+        <div style={{position:'absolute',bottom:'15%',zIndex:20,animation:'slide-up 0.8s ease both'}}>
+          <button onClick={handleEnter} className="btn-primary" style={{fontSize:'13px',letterSpacing:'4px',padding:'16px 48px',borderRadius:'2px',background:'linear-gradient(135deg,rgba(0,245,255,0.1),rgba(124,58,237,0.1))',border:'1px solid rgba(0,245,255,0.5)',color:'#00f5ff',cursor:'pointer',fontFamily:'Orbitron,sans-serif',animation:'core-pulse 2s ease-in-out infinite'}}>
+            ENTER THE COCKPIT
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// ORBITAL NAVIGATION
+// ═══════════════════════════════════════════════
+const OrbitalNav=({onSelect,consciousnessScore})=>{
+  const[angles,setAngles]=useState(()=>{
+    const a={};SECTIONS.forEach(s=>{a[s.id]=s.startAngle*(Math.PI/180);});return a;
+  });
+  const[hovered,setHovered]=useState(null);
+  const animRef=useRef(null);
+  const lastRef=useRef(Date.now());
+
+  useEffect(()=>{
+    const loop=()=>{
+      const now=Date.now();const dt=(now-lastRef.current)/1000;lastRef.current=now;
+      setAngles(prev=>{
+        const next={...prev};
+        SECTIONS.forEach(s=>{
+          const speed=(2*Math.PI)/ORBIT_SPEEDS[s.orbit];
+          next[s.id]=prev[s.id]+speed*dt;
+        });
+        return next;
+      });
+      animRef.current=requestAnimationFrame(loop);
+    };
+    animRef.current=requestAnimationFrame(loop);
+    return()=>cancelAnimationFrame(animRef.current);
+  },[]);
+
+  const getPos=(id)=>{
+    const s=SECTIONS.find(x=>x.id===id);if(!s)return{x:0,y:0};
+    const r=ORBIT_RADII[s.orbit];
+    return{x:Math.cos(angles[id])*r,y:Math.sin(angles[id])*r};
+  };
+
+  return(
+    <div style={{position:'fixed',inset:0,display:'flex',alignItems:'center',justifyContent:'center',zIndex:10}}>
+      <StarField intensity={0.8+consciousnessScore*0.003}/>
+
+      {/* Orbit rings */}
+      {[1,2,3].map(o=>(
+        <div key={o} style={{position:'absolute',width:ORBIT_RADII[o]*2,height:ORBIT_RADII[o]*2,borderRadius:'50%',border:'1px solid rgba(0,245,255,0.06)',pointerEvents:'none'}}/>
+      ))}
+
+      {/* Rotating ring decoration */}
+      <div style={{position:'absolute',width:420,height:420,borderRadius:'50%',border:'1px dashed rgba(0,245,255,0.08)',animation:'spin-slow 60s linear infinite',pointerEvents:'none'}}/>
+      <div style={{position:'absolute',width:380,height:380,borderRadius:'50%',border:'1px dashed rgba(124,58,237,0.06)',animation:'spin-rev 40s linear infinite',pointerEvents:'none'}}/>
+
+      {/* Central core */}
+      <div style={{position:'absolute',zIndex:20,display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}>
+        <div className="animate-core-pulse" style={{width:70,height:70,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,245,255,0.3) 0%,rgba(0,100,200,0.1) 60%,transparent 100%)',border:'1px solid rgba(0,245,255,0.4)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <div style={{width:40,height:40,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,245,255,0.8),rgba(0,100,200,0.3))',animation:'breathe-ring 3s ease-in-out infinite'}}/>
+        </div>
+        <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'8px',letterSpacing:'3px',color:'rgba(0,245,255,0.6)',textAlign:'center'}}>COMMANDER<br/>BRIE OS</div>
+      </div>
+
+      {/* Planets */}
+      {SECTIONS.map(s=>{
+        const{x,y}=getPos(s.id);
+        const isH=hovered===s.id;
+        return(
+          <div key={s.id} style={{position:'absolute',left:`calc(50% + ${x}px)`,top:`calc(50% + ${y}px)`,transform:'translate(-50%,-50%)',zIndex:15,cursor:'pointer',transition:'left 0.05s linear,top 0.05s linear'}}
+            onMouseEnter={()=>setHovered(s.id)}
+            onMouseLeave={()=>setHovered(null)}
+            onClick={()=>{playClick();onSelect(s.id);}}>
+            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'4px'}}>
+              <div style={{width:isH?52:42,height:isH?52:42,borderRadius:'50%',background:`radial-gradient(circle,${s.color}33,${s.color}11)`,border:`1px solid ${s.color}${isH?'99':'44'}`,display:'flex',alignItems:'center',justifyContent:'center',transition:'all 0.3s ease',boxShadow:isH?`0 0 20px ${s.color}44,0 0 40px ${s.color}22`:'none'}}>
+                <span style={{fontSize:isH?'18px':'15px',color:s.color,filter:`drop-shadow(0 0 6px ${s.color})`}}>{s.icon}</span>
+              </div>
+              {isH&&<div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',color:s.color,letterSpacing:'1px',textAlign:'center',maxWidth:'100px',lineHeight:1.3,animation:'fade-in 0.2s ease',whiteSpace:'nowrap'}}>{s.label}</div>}
+            </div>
+          </div>
+        );
+      })}
+
+      {/* Header */}
+      <div style={{position:'fixed',top:0,left:0,right:0,display:'flex',justifyContent:'space-between',alignItems:'center',padding:'20px 32px',zIndex:30}}>
+        <div>
+          <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'11px',letterSpacing:'4px',color:'rgba(0,245,255,0.8)'}}>COMMANDER BRIE OS</div>
+          <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.3)',letterSpacing:'2px',marginTop:'2px'}}>THE HAIL MARY TRANSMISSION</div>
+        </div>
+        <div style={{display:'flex',gap:'8px',alignItems:'center'}}>
+          <div style={{width:6,height:6,borderRadius:'50%',background:'#00f5ff',animation:'pulse-glow 1.5s ease-in-out infinite'}}/>
+          <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',color:'rgba(0,245,255,0.5)',letterSpacing:'2px'}}>SIGNAL ACTIVE</span>
+        </div>
+      </div>
+
+      {/* Hint */}
+      <div style={{position:'fixed',bottom:'24px',left:'50%',transform:'translateX(-50%)',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.25)',letterSpacing:'2px',textAlign:'center'}}>
+        SELECT AN ORBITAL NODE TO ENTER
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// SECTION WRAPPER
+// ═══════════════════════════════════════════════
+const SectionWrapper=({title,subtitle,color,onBack,children})=>(
+  <div style={{position:'fixed',inset:0,zIndex:50,display:'flex',flexDirection:'column',background:'radial-gradient(ellipse at top,#050820 0%,#000008 60%)'}}>
+    <StarField intensity={0.5}/>
+    <div style={{position:'relative',zIndex:10,display:'flex',flexDirection:'column',height:'100%'}}>
+      <div style={{padding:'20px 32px',borderBottom:'1px solid rgba(0,245,255,0.08)',display:'flex',alignItems:'center',gap:'20px',flexShrink:0}}>
+        <button onClick={()=>{playClick();onBack();}} style={{background:'none',border:'1px solid rgba(0,245,255,0.2)',color:'rgba(0,245,255,0.6)',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',letterSpacing:'2px',padding:'6px 12px',borderRadius:'2px',cursor:'pointer',transition:'all 0.2s'}}>← BACK</button>
+        <div>
+          <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'14px',letterSpacing:'4px',color:color||'#00f5ff',textShadow:`0 0 20px ${color||'#00f5ff'}66`}}>{title}</div>
+          {subtitle&&<div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.35)',letterSpacing:'2px',marginTop:'3px'}}>{subtitle}</div>}
+        </div>
+      </div>
+      <div className="section-scroll" style={{flex:1,padding:'24px 32px'}}>
+        {children}
+      </div>
+    </div>
+  </div>
+);
+
+// ═══════════════════════════════════════════════
+// MISSION CONTROL
+// ═══════════════════════════════════════════════
+const MissionControl=({onBack,onProgress})=>{
+  const[tasks,setTasks]=useState(()=>JSON.parse(localStorage.getItem('brie_tasks')||'[]'));
+  const[input,setInput]=useState('');
+  const[newStars,setNewStars]=useState([]);
+  const streak=tasks.filter(t=>t.done).length;
+  const energy=tasks.length?Math.round((tasks.filter(t=>t.done).length/tasks.length)*100):0;
+
+  const save=(t)=>{localStorage.setItem('brie_tasks',JSON.stringify(t));setTasks(t);};
+  const add=()=>{
+    if(!input.trim())return;
+    save([...tasks,{id:Date.now(),text:input.trim(),done:false,ts:Date.now()}]);
+    setInput('');playClick();
+  };
+  const toggle=(id)=>{
+    const updated=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+    save(updated);
+    const t=updated.find(t=>t.id===id);
+    if(t.done){
+      const star={id:Date.now(),x:Math.random()*80+10,y:Math.random()*60+20};
+      setNewStars(p=>[...p,star]);
+      setTimeout(()=>setNewStars(p=>p.filter(s=>s.id!==star.id)),3000);
+      onProgress(5);playClick();
+    }
+  };
+  const remove=(id)=>save(tasks.filter(t=>t.id!==id));
+
+  return(
+    <SectionWrapper title="MISSION CONTROL" subtitle="GALACTIC PRODUCTIVITY SYSTEM" color="#00f5ff" onBack={onBack}>
+      {newStars.map(s=>(
+        <div key={s.id} style={{position:'fixed',left:`${s.x}%`,top:`${s.y}%`,fontSize:'20px',animation:'star-birth 0.5s ease both, fade-in 2.5s ease 0.5s reverse both',pointerEvents:'none',zIndex:200}}>★</div>
+      ))}
+
+      <div style={{maxWidth:'680px',margin:'0 auto'}}>
+        {/* Energy meter */}
+        <div className="holo-card" style={{padding:'20px',marginBottom:'24px'}}>
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:'10px'}}>
+            <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'11px',letterSpacing:'2px',color:'rgba(226,232,240,0.5)'}}>GALACTIC ENERGY</span>
+            <span style={{fontFamily:'Orbitron,sans-serif',fontSize:'11px',color:'#00f5ff'}}>{energy}%</span>
+          </div>
+          <div style={{height:'4px',background:'rgba(0,245,255,0.1)',borderRadius:'2px',overflow:'hidden'}}>
+            <div style={{height:'100%',width:`${energy}%`,background:'linear-gradient(90deg,#7c3aed,#00f5ff)',borderRadius:'2px',transition:'width 0.8s ease',boxShadow:'0 0 10px rgba(0,245,255,0.5)'}}/>
+          </div>
+          <div style={{display:'flex',gap:'24px',marginTop:'14px'}}>
+            {[['MISSIONS',tasks.length],['COMPLETED',tasks.filter(t=>t.done).length],['STREAK',streak+' ⭐']].map(([l,v])=>(
+              <div key={l}><div style={{fontFamily:'Orbitron,sans-serif',fontSize:'16px',color:'#00f5ff'}}>{v}</div><div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'2px',color:'rgba(226,232,240,0.4)'}}>{l}</div></div>
+            ))}
+          </div>
+        </div>
+
+        {/* Input */}
+        <div style={{display:'flex',gap:'10px',marginBottom:'20px'}}>
+          <input className="input-holo" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&add()} placeholder="Add a new mission…"/>
+          <button onClick={add} className="btn-primary" style={{whiteSpace:'nowrap'}}>LAUNCH</button>
+        </div>
+
+        {/* Tasks */}
+        <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
+          {tasks.length===0&&<div style={{textAlign:'center',padding:'40px',fontFamily:'Space Grotesk,sans-serif',color:'rgba(226,232,240,0.2)',fontSize:'13px',letterSpacing:'2px'}}>NO ACTIVE MISSIONS. BEGIN YOUR ORBIT.</div>}
+          {tasks.map(t=>(
+            <div key={t.id} className="holo-card" style={{padding:'14px 18px',display:'flex',alignItems:'center',gap:'14px',opacity:t.done?0.5:1,transition:'opacity 0.5s'}}>
+              <button onClick={()=>toggle(t.id)} style={{width:22,height:22,borderRadius:'50%',border:`1px solid ${t.done?'#00f5ff':'rgba(0,245,255,0.3)'}`,background:t.done?'rgba(0,245,255,0.2)':'transparent',cursor:'pointer',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',color:'#00f5ff',fontSize:'12px',transition:'all 0.3s'}}>
+                {t.done?'✓':''}
+              </button>
+              <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'14px',color:'rgba(226,232,240,0.85)',flex:1,textDecoration:t.done?'line-through':'none'}}>{t.text}</span>
+              {t.done&&<span style={{fontSize:'14px',animation:'twinkle 2s ease-in-out infinite'}}>⭐</span>}
+              <button onClick={()=>remove(t.id)} style={{background:'none',border:'none',color:'rgba(226,232,240,0.2)',cursor:'pointer',fontSize:'16px',transition:'color 0.2s'}} onMouseEnter={e=>e.target.style.color='rgba(255,80,80,0.6)'} onMouseLeave={e=>e.target.style.color='rgba(226,232,240,0.2)'}>×</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// SIGNAL LIBRARY
+// ═══════════════════════════════════════════════
+const SignalLibrary=({onBack,onProgress})=>{
+  const cats=['ALL',...new Set(TRANSMISSIONS.map(t=>t.cat))];
+  const[cat,setCat]=useState('ALL');
+  const[idx,setIdx]=useState(0);
+  const[auto,setAuto]=useState(true);
+  const[viewed,setViewed]=useState(new Set());
+  const filtered=cat==='ALL'?TRANSMISSIONS:TRANSMISSIONS.filter(t=>t.cat===cat);
+  const current=filtered[idx%filtered.length];
+
+  useEffect(()=>{if(!auto)return;const i=setInterval(()=>next(),6000);return()=>clearInterval(i);},[auto,idx,cat]);
+  useEffect(()=>{setIdx(0);},[cat]);
+
+  const next=()=>{
+    setIdx(p=>{const n=(p+1)%filtered.length;if(!viewed.has(filtered[n].id)){setViewed(v=>new Set([...v,filtered[n].id]));onProgress(1);}return n;});
+    playClick();
+  };
+  const prev=()=>{setIdx(p=>(p-1+filtered.length)%filtered.length);playClick();};
+
+  return(
+    <SectionWrapper title="SIGNAL LIBRARY" subtitle="INTERCEPTED PHILOSOPHY TRANSMISSIONS" color="#a78bfa" onBack={onBack}>
+      <div style={{maxWidth:'760px',margin:'0 auto'}}>
+        {/* Category chips */}
+        <div style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'28px'}}>
+          {cats.slice(0,8).map(c=>(
+            <button key={c} onClick={()=>{setCat(c);playClick();}} style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'2px',padding:'5px 12px',borderRadius:'2px',border:`1px solid ${c===cat?'rgba(167,139,250,0.6)':'rgba(167,139,250,0.15)'}`,background:c===cat?'rgba(167,139,250,0.1)':'transparent',color:c===cat?'#a78bfa':'rgba(226,232,240,0.4)',cursor:'pointer',transition:'all 0.2s'}}>
+              {c}
+            </button>
+          ))}
+        </div>
+
+        {/* Main card */}
+        <div className="holo-card" style={{padding:'48px',marginBottom:'24px',minHeight:'260px',display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',textAlign:'center',position:'relative',overflow:'hidden'}}>
+          <div style={{position:'absolute',top:'10px',left:'16px',fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'3px',color:'rgba(167,139,250,0.4)'}}>TRANSMISSION {current.id} / {filtered.length}</div>
+          <div style={{position:'absolute',top:'10px',right:'16px',fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'2px',color:'rgba(167,139,250,0.4)'}}>{current.cat}</div>
+
+          <div style={{position:'absolute',bottom:0,left:0,right:0,height:'1px',background:'linear-gradient(90deg,transparent,rgba(167,139,250,0.4),transparent)',animation:'signal-scan 4s ease-in-out infinite'}}/>
+
+          <div style={{fontSize:'20px',color:'rgba(167,139,250,0.3)',marginBottom:'16px',animation:'pulse-glow 2s ease-in-out infinite'}}>◉</div>
+          <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'clamp(16px,2vw,22px)',color:'rgba(226,232,240,0.9)',lineHeight:1.65,fontStyle:'italic',maxWidth:'580px',transition:'all 0.4s ease'}}>
+            "{current.text}"
+          </p>
+        </div>
+
+        {/* Controls */}
+        <div style={{display:'flex',justifyContent:'center',alignItems:'center',gap:'20px'}}>
+          <button onClick={prev} className="btn-primary" style={{padding:'8px 20px'}}>← PREV</button>
+          <button onClick={()=>setAuto(a=>!a)} style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',letterSpacing:'2px',padding:'8px 16px',border:'1px solid rgba(167,139,250,0.2)',background:'transparent',color:auto?'#a78bfa':'rgba(226,232,240,0.3)',borderRadius:'2px',cursor:'pointer'}}>
+            {auto?'◉ AUTO':'○ MANUAL'}
+          </button>
+          <button onClick={next} className="btn-primary" style={{padding:'8px 20px'}}>NEXT →</button>
+        </div>
+        <div style={{textAlign:'center',marginTop:'16px',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.25)',letterSpacing:'2px'}}>{viewed.size} TRANSMISSIONS RECEIVED</div>
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// CREW SIGNALS
+// ═══════════════════════════════════════════════
+const CrewSignals=({onBack})=>{
+  const[revealed,setRevealed]=useState(new Set());
+  useEffect(()=>{
+    CREW_SIGNALS.forEach((_,i)=>setTimeout(()=>setRevealed(p=>new Set([...p,i])),i*400+300));
+  },[]);
+  return(
+    <SectionWrapper title="CREW SIGNALS" subtitle="GLOBAL EARTH TRANSMISSIONS" color="#06b6d4" onBack={onBack}>
+      <div style={{maxWidth:'780px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(340px,1fr))',gap:'16px'}}>
+        {CREW_SIGNALS.map((s,i)=>(
+          <div key={i} className="holo-card" style={{padding:'22px',opacity:revealed.has(i)?1:0,transform:revealed.has(i)?'translateY(0)':'translateY(20px)',transition:'all 0.6s ease'}}>
+            <div style={{display:'flex',gap:'10px',alignItems:'center',marginBottom:'12px'}}>
+              <div style={{width:6,height:6,borderRadius:'50%',background:'#06b6d4',animation:'pulse-glow 1.5s ease-in-out infinite',flexShrink:0}}/>
+              <div>
+                <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'10px',letterSpacing:'3px',color:'#06b6d4'}}>SIGNAL RECEIVED — {s.node}</div>
+                <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',color:'rgba(226,232,240,0.3)',marginTop:'2px',letterSpacing:'1px'}}>{s.coords}</div>
+              </div>
+            </div>
+            <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'13px',color:'rgba(226,232,240,0.75)',lineHeight:1.7,fontStyle:'italic'}}>"{s.msg}"</p>
+            <div style={{marginTop:'12px',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(6,182,212,0.5)',letterSpacing:'1px'}}>— {s.sender}</div>
+          </div>
+        ))}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// LEGACY ARCHIVE
+// ═══════════════════════════════════════════════
+const LegacyArchive=({onBack})=>{
+  const[visible,setVisible]=useState(new Set());
+  useEffect(()=>{
+    MILESTONES.forEach((_,i)=>setTimeout(()=>setVisible(p=>new Set([...p,i])),i*350+200));
+  },[]);
+  return(
+    <SectionWrapper title="LEGACY ARCHIVE" subtitle="HOLOGRAPHIC HISTORICAL INTELLIGENCE" color="#f59e0b" onBack={onBack}>
+      <div style={{maxWidth:'700px',margin:'0 auto',position:'relative',paddingLeft:'40px'}}>
+        <div style={{position:'absolute',left:'8px',top:0,bottom:0,width:'1px',background:'linear-gradient(180deg,transparent,rgba(245,158,11,0.4) 10%,rgba(245,158,11,0.2) 90%,transparent)'}}/>
+        {MILESTONES.map((m,i)=>(
+          <div key={i} style={{position:'relative',marginBottom:'36px',opacity:visible.has(i)?1:0,transform:visible.has(i)?'translateX(0)':'translateX(-30px)',transition:`all 0.7s ease ${i*0.1}s`}}>
+            <div style={{position:'absolute',left:'-37px',top:'20px',width:'16px',height:'16px',borderRadius:'50%',background:`radial-gradient(circle,${m.color},${m.color}44)`,border:`1px solid ${m.color}`,boxShadow:`0 0 12px ${m.color}66`}}/>
+            <div className="holo-card" style={{padding:'22px 26px',borderColor:`${m.color}22`}}>
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'10px'}}>
+                <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'22px',fontWeight:900,color:m.color,textShadow:`0 0 20px ${m.color}66`}}>{m.year}</div>
+                <span style={{fontSize:'20px',color:m.color}}>{m.icon}</span>
+              </div>
+              <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'12px',letterSpacing:'2px',color:'rgba(226,232,240,0.8)',marginBottom:'10px'}}>{m.title}</div>
+              <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'13px',color:'rgba(226,232,240,0.55)',lineHeight:1.7}}>{m.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// VECTORCORE ENGINE (Three.js)
+// ═══════════════════════════════════════════════
+const NODES=[
+  {x:0,y:0,z:0,label:"CORE",text:"The center of all knowledge is the question not yet asked.",color:0x00f5ff,size:.12},
+  {x:2,y:1,z:-1,label:"GEO",text:"Generative Engine Optimization: the art of being the answer AI chooses.",color:0x7c3aed,size:.08},
+  {x:-2,y:-1,z:1,label:"VECTORS",text:"In semantic space, every concept has neighbors. Mastery means knowing them.",color:0x10b981,size:.08},
+  {x:1,y:-2,z:2,label:"CITATIONS",text:"To be cited by AI is to be considered authoritative by the next civilization's librarian.",color:0xf59e0b,size:.07},
+  {x:-1,y:2,z:-2,label:"EMBEDDINGS",text:"Language embedded in vector space reveals the geometry of human understanding.",color:0xec4899,size:.07},
+  {x:3,y:0,z:1,label:"SEARCH",text:"The query is a projection of need. The ranking is a projection of power.",color:0x06b6d4,size:.06},
+  {x:-3,y:1,z:-1,label:"LLM",text:"Large language models are the compressed wisdom of all text ever written — imperfect, vast, transformative.",color:0x8b5cf6,size:.06},
+  {x:0,y:3,z:0,label:"COMMUNITY",text:"Communities are the original recommendation algorithm.",color:0x34d399,size:.06},
+  {x:2,y:-2,z:-2,label:"AUTHORITY",text:"Digital authority is not claimed. It is demonstrated through consistency and depth.",color:0xf97316,size:.06},
+  {x:-2,y:-3,z:0,label:"SIGNAL",text:"In a world of noise, a clear signal is the rarest and most valuable thing.",color:0xa78bfa,size:.05},
+  {x:1,y:2,z:3,label:"FUTURE",text:"The future is not predicted. It is engineered by those who understand the present most deeply.",color:0x00f5ff,size:.05},
+];
+
+const VectorCore=({onBack,onProgress})=>{
+  const mountRef=useRef(null);
+  const[selected,setSelected]=useState(null);
+  const sceneRef=useRef(null);
+
+  useEffect(()=>{
+    const mount=mountRef.current;if(!mount||!window.THREE)return;
+    const THREE=window.THREE;
+    const W=mount.clientWidth,H=mount.clientHeight;
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(60,W/H,0.1,100);
+    camera.position.set(0,0,7);
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setSize(W,H);renderer.setClearColor(0x000000,0);
+    mount.appendChild(renderer.domElement);
+    sceneRef.current={scene,camera,renderer};
+
+    const meshes=[];
+    NODES.forEach((n,i)=>{
+      const geo=new THREE.SphereGeometry(n.size,16,16);
+      const mat=new THREE.MeshBasicMaterial({color:n.color});
+      const mesh=new THREE.Mesh(geo,mat);
+      mesh.position.set(n.x*.8,n.y*.8,n.z*.8);
+      mesh.userData={index:i};
+      scene.add(mesh);meshes.push(mesh);
+      // Glow ring
+      const rg=new THREE.RingGeometry(n.size*1.5,n.size*2,32);
+      const rm=new THREE.MeshBasicMaterial({color:n.color,side:THREE.DoubleSide,transparent:true,opacity:.3});
+      const ring=new THREE.Mesh(rg,rm);
+      ring.position.copy(mesh.position);
+      scene.add(ring);
+    });
+
+    // Connections
+    const lineMat=new THREE.LineBasicMaterial({color:0x00f5ff,transparent:true,opacity:.15});
+    [[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10]].forEach(([a,b])=>{
+      if(!meshes[a]||!meshes[b])return;
+      const pts=[meshes[a].position.clone(),meshes[b].position.clone()];
+      const geo=new THREE.BufferGeometry().setFromPoints(pts);
+      scene.add(new THREE.Line(geo,lineMat));
+    });
+
+    // Raycaster for clicks
+    const raycaster=new THREE.Raycaster();
+    const mouse=new THREE.Vector2();
+    const onClick=(e)=>{
+      const rect=mount.getBoundingClientRect();
+      mouse.x=((e.clientX-rect.left)/W)*2-1;
+      mouse.y=-((e.clientY-rect.top)/H)*2+1;
+      raycaster.setFromCamera(mouse,camera);
+      const hits=raycaster.intersectObjects(meshes);
+      if(hits.length){setSelected(hits[0].object.userData.index);onProgress(3);}
+    };
+    mount.addEventListener('click',onClick);
+
+    let t=0;
+    const animate=()=>{
+      t+=0.005;scene.rotation.y=t;scene.rotation.x=Math.sin(t*.3)*.1;
+      renderer.render(scene,camera);
+    };
+    const id=setInterval(animate,1000/60);
+    return()=>{clearInterval(id);mount.removeEventListener('click',onClick);mount.removeChild(renderer.domElement);renderer.dispose();};
+  },[]);
+
+  return(
+    <SectionWrapper title="VECTORCORE ENGINE" subtitle="NEURAL INTELLIGENCE VISUALIZATION" color="#10b981" onBack={onBack}>
+      <div style={{display:'flex',gap:'24px',height:'calc(100vh - 120px)'}}>
+        <div ref={mountRef} style={{flex:1,borderRadius:'8px',border:'1px solid rgba(16,185,129,0.1)',cursor:'pointer'}}/>
+        {selected!==null&&(
+          <div className="holo-card" style={{width:'280px',padding:'24px',flexShrink:0,animation:'slide-up .3s ease',borderColor:'rgba(16,185,129,0.2)'}}>
+            <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'11px',letterSpacing:'3px',color:'#10b981',marginBottom:'8px'}}>{NODES[selected].label}</div>
+            <div style={{width:'100%',height:'1px',background:'linear-gradient(90deg,rgba(16,185,129,0.4),transparent)',marginBottom:'16px'}}/>
+            <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'13px',color:'rgba(226,232,240,0.75)',lineHeight:1.75,fontStyle:'italic'}}>"{NODES[selected].text}"</p>
+            <button onClick={()=>setSelected(null)} style={{marginTop:'20px',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',letterSpacing:'2px',color:'rgba(16,185,129,0.5)',background:'none',border:'none',cursor:'pointer'}}>CLOSE NODE</button>
+          </div>
+        )}
+        {selected===null&&(
+          <div style={{width:'200px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+            <div style={{textAlign:'center',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.2)',letterSpacing:'2px',lineHeight:2}}>CLICK A NODE<br/>TO ACCESS<br/>INTELLIGENCE</div>
+          </div>
+        )}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// MEMORY CONSTELLATION
+// ═══════════════════════════════════════════════
+const MemoryConstellation=({onBack,onProgress})=>{
+  const canvasRef=useRef(null);
+  const[selectedStar,setSelectedStar]=useState(null);
+  const[explored,setExplored]=useState(new Set());
+  const starsRef=useRef(MEMORY_STARS_DATA);
+
+  useEffect(()=>{
+    const canvas=canvasRef.current;if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    const setSize=()=>{canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight;};
+    setSize();
+    let hovered=null;let t=0;let raf;
+
+    const draw=()=>{
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      t+=0.012;
+      starsRef.current.forEach(s=>{
+        const px=s.x*canvas.width/100;const py=s.y*canvas.height/100;
+        const isH=hovered===s.id;const isE=explored.has(s.id);
+        const pulse=s.size*(1+0.3*Math.sin(t*1.5+s.id));
+        const r=isH?pulse*2:pulse;
+        // Glow
+        const grad=ctx.createRadialGradient(px,py,0,px,py,r*6);
+        grad.addColorStop(0,s.color+(isH?'aa':'44'));
+        grad.addColorStop(1,'transparent');
+        ctx.beginPath();ctx.arc(px,py,r*6,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
+        // Star
+        ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);
+        ctx.fillStyle=isH||isE?s.color:s.color+'88';ctx.fill();
+        if(isH){
+          ctx.font=`10px 'Space Grotesk',sans-serif`;ctx.fillStyle='rgba(226,232,240,0.6)';
+          ctx.fillText(s.type.toUpperCase(),px+r*2+4,py+4);
+        }
+      });
+      raf=requestAnimationFrame(draw);
+    };
+    draw();
+
+    const getHit=(e)=>{
+      const rect=canvas.getBoundingClientRect();
+      const mx=((e.clientX-rect.left)/rect.width)*canvas.width;
+      const my=((e.clientY-rect.top)/rect.height)*canvas.height;
+      return starsRef.current.find(s=>{
+        const px=s.x*canvas.width/100,py=s.y*canvas.height/100;
+        return Math.hypot(mx-px,my-py)<s.size*8;
+      });
+    };
+
+    canvas.onmousemove=(e)=>{const h=getHit(e);hovered=h?h.id:null;canvas.style.cursor=h?'pointer':'default';};
+    canvas.onclick=(e)=>{
+      const h=getHit(e);
+      if(h){
+        setSelectedStar(h);
+        if(!explored.has(h.id)){
+          setExplored(p=>new Set([...p,h.id]));
+          onProgress(4);
+        }
+        playClick();
+      }
+    };
+    return()=>{cancelAnimationFrame(raf);};
+  },[]);
+
+  return(
+    <SectionWrapper title="MEMORY CONSTELLATION" subtitle="INTERACTIVE GALAXY OF MEMORIES" color="#ec4899" onBack={onBack}>
+      <div style={{position:'relative',height:'calc(100vh - 140px)'}}>
+        <canvas ref={canvasRef} style={{width:'100%',height:'100%',borderRadius:'8px',border:'1px solid rgba(236,72,153,0.1)'}}/>
+        <div style={{position:'absolute',bottom:'16px',left:'16px',fontFamily:'Space Grotesk,sans-serif',fontSize:'10px',color:'rgba(226,232,240,0.25)',letterSpacing:'2px'}}>{explored.size}/{MEMORY_STARS_DATA.length} MEMORIES DISCOVERED</div>
+        {selectedStar&&(
+          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',zIndex:20}}>
+            <div className="holo-card" style={{padding:'32px',maxWidth:'400px',textAlign:'center',borderColor:'rgba(236,72,153,0.3)',animation:'scale-in .3s ease'}}>
+              <div style={{fontSize:'24px',color:'#ec4899',marginBottom:'12px',animation:'twinkle 2s ease-in-out infinite'}}>★</div>
+              <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'10px',letterSpacing:'3px',color:'rgba(236,72,153,0.7)',marginBottom:'16px'}}>{selectedStar.type.toUpperCase()} MEMORY</div>
+              <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'14px',color:'rgba(226,232,240,0.85)',lineHeight:1.75,fontStyle:'italic'}}>"{selectedStar.memory}"</p>
+              <button onClick={()=>setSelectedStar(null)} className="btn-primary" style={{marginTop:'20px',borderColor:'rgba(236,72,153,0.4)',color:'#ec4899'}}>CLOSE</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// DEEP SPACE MEDITATION
+// ═══════════════════════════════════════════════
+const DeepSpaceMeditation=({onBack,onProgress})=>{
+  const[active,setActive]=useState(false);
+  const[seconds,setSeconds]=useState(0);
+  const[duration,setDuration]=useState(300);
+  const[phase,setPhase]=useState('inhale');
+  const[whisperIdx,setWhisperIdx]=useState(0);
+  const timerRef=useRef(null);
+  const breathRef=useRef(null);
+
+  useEffect(()=>{
+    if(!active){clearInterval(timerRef.current);clearInterval(breathRef.current);return;}
+    timerRef.current=setInterval(()=>{
+      setSeconds(s=>{
+        if(s>=duration){setActive(false);onProgress(15);return 0;}
+        return s+1;
+      });
+    },1000);
+    let bc=0;
+    breathRef.current=setInterval(()=>{
+      bc++;setPhase(bc%3===0?'hold':bc%3===1?'inhale':'exhale');
+      if(bc%7===0)setWhisperIdx(w=>(w+1)%WHISPER_TEXTS.length);
+    },4000);
+    return()=>{clearInterval(timerRef.current);clearInterval(breathRef.current);};
+  },[active,duration]);
+
+  const progress=seconds/duration;
+  const mins=Math.floor((duration-seconds)/60);
+  const secs=(duration-seconds)%60;
+
+  return(
+    <SectionWrapper title="DEEP SPACE MEDITATION" subtitle="COSMIC MEDITATION CHAMBER" color="#8b5cf6" onBack={onBack}>
+      <div style={{maxWidth:'640px',margin:'0 auto',display:'flex',flexDirection:'column',alignItems:'center',gap:'32px',paddingTop:'20px'}}>
+        {/* Duration selector */}
+        {!active&&(
+          <div style={{display:'flex',gap:'12px'}}>
+            {[5,10,15,20].map(m=>(
+              <button key={m} onClick={()=>{setDuration(m*60);playClick();}} style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'11px',letterSpacing:'2px',padding:'8px 16px',border:`1px solid ${duration===m*60?'rgba(139,92,246,0.6)':'rgba(139,92,246,0.2)'}`,background:duration===m*60?'rgba(139,92,246,0.1)':'transparent',color:duration===m*60?'#8b5cf6':'rgba(226,232,240,0.3)',borderRadius:'2px',cursor:'pointer'}}>
+                {m} MIN
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Breathing circle */}
+        <div style={{position:'relative',width:'260px',height:'260px',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          {[1,2,3].map(i=>(
+            <div key={i} style={{position:'absolute',inset:0,borderRadius:'50%',border:`1px solid rgba(139,92,246,${0.15/i})`,animation:active?`breathe-ring ${3+i}s ease-in-out ${i*0.5}s infinite`:'none'}}/>
+          ))}
+          <div style={{width:active?phase==='inhale'?200:phase==='exhale'?140:170:160,height:active?phase==='inhale'?200:phase==='exhale'?140:170:160,borderRadius:'50%',background:'radial-gradient(circle,rgba(139,92,246,0.3),rgba(139,92,246,0.05))',border:'1px solid rgba(139,92,246,0.4)',transition:'width 4s ease,height 4s ease',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',boxShadow:active?'0 0 40px rgba(139,92,246,0.3)':'none'}}>
+            <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'11px',letterSpacing:'3px',color:'rgba(139,92,246,0.8)'}}>{active?phase.toUpperCase():'READY'}</div>
+            {active&&<div style={{fontFamily:'Orbitron,sans-serif',fontSize:'20px',color:'#8b5cf6'}}>{mins}:{String(secs).padStart(2,'0')}</div>}
+          </div>
+          {active&&<div style={{position:'absolute',inset:'-16px',borderRadius:'50%',border:'1px solid rgba(139,92,246,0.2)'}}>
+            <div style={{position:'absolute',top:0,left:'50%',width:'4px',height:'4px',borderRadius:'50%',background:'#8b5cf6',transform:`rotate(${progress*360}deg) translateX(-50%) translateY(0)`,transformOrigin:'50% 130px',boxShadow:'0 0 8px #8b5cf6'}}/>
+          </div>}
+        </div>
+
+        <button onClick={()=>{setActive(a=>!a);if(!active){setSeconds(0);setPhase('inhale');}playClick();}} className="btn-primary" style={{fontSize:'13px',letterSpacing:'3px',padding:'14px 40px',borderColor:'rgba(139,92,246,0.5)',color:'#8b5cf6'}}>
+          {active?'END SESSION':'BEGIN SESSION'}
+        </button>
+
+        {active&&(
+          <div style={{textAlign:'center',animation:'fade-in 1s ease'}}>
+            <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'14px',color:'rgba(226,232,240,0.4)',fontStyle:'italic',lineHeight:1.8}}>"{WHISPER_TEXTS[whisperIdx]}"</p>
+          </div>
+        )}
+
+        {!active&&(
+          <div style={{textAlign:'center',padding:'20px',opacity:0.4}}>
+            <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'12px',color:'rgba(226,232,240,0.5)',lineHeight:2,letterSpacing:'1px'}}>
+              Silence is where systems reveal themselves.<br/>
+              Enter the chamber. Let the cosmos breathe through you.
+            </p>
+          </div>
+        )}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// FUTURE ECHOES
+// ═══════════════════════════════════════════════
+const FutureEchoes=({onBack})=>{
+  const[visible,setVisible]=useState(new Set());
+  useEffect(()=>{FUTURE_RECORDS.forEach((_,i)=>setTimeout(()=>setVisible(p=>new Set([...p,i])),i*250+200));},[]);
+  return(
+    <SectionWrapper title="FUTURE ECHOES" subtitle="YEAR 2045 — HISTORICAL INTELLIGENCE ARCHIVE" color="#f97316" onBack={onBack}>
+      <div style={{maxWidth:'760px',margin:'0 auto'}}>
+        <div className="holo-card" style={{padding:'16px 24px',marginBottom:'28px',borderColor:'rgba(249,115,22,0.2)',display:'flex',gap:'20px',alignItems:'center'}}>
+          <div style={{width:8,height:8,borderRadius:'50%',background:'#f97316',animation:'pulse-glow 1s ease-in-out infinite',flexShrink:0}}/>
+          <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'11px',color:'rgba(249,115,22,0.7)',letterSpacing:'2px'}}>ACCESSING ARCHIVE — WORLD LIGHT DIGITAL MEMORIAL DATABASE — CIRCA 2045</span>
+        </div>
+        <div style={{display:'flex',flexDirection:'column',gap:'18px'}}>
+          {FUTURE_RECORDS.map((r,i)=>(
+            <div key={i} className="holo-card" style={{padding:'24px',borderColor:'rgba(249,115,22,0.12)',opacity:visible.has(i)?1:0,transform:visible.has(i)?'translateY(0)':'translateY(20px)',transition:`all 0.6s ease ${i*0.1}s`}}>
+              <div style={{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'8px',marginBottom:'12px'}}>
+                <span style={{fontFamily:'Orbitron,sans-serif',fontSize:'9px',letterSpacing:'3px',color:'rgba(249,115,22,0.5)'}}>{r.id}</span>
+                <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'1px',color:'rgba(249,115,22,0.4)',textTransform:'uppercase'}}>{r.level}</span>
+              </div>
+              <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'12px',letterSpacing:'1px',color:'rgba(226,232,240,0.85)',marginBottom:'12px'}}>{r.title}</div>
+              <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'2px',color:'rgba(249,115,22,0.5)',marginBottom:'10px'}}>{r.cat}</div>
+              <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'13px',color:'rgba(226,232,240,0.55)',lineHeight:1.75}}>{r.content}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// CAPTAIN'S LOG
+// ═══════════════════════════════════════════════
+const CaptainsLog=({onBack,onProgress})=>{
+  const[logs,setLogs]=useState(()=>JSON.parse(localStorage.getItem('brie_logs')||'[]'));
+  const[text,setText]=useState('');
+  const[title,setTitle]=useState('');
+
+  const save=()=>{
+    if(!text.trim())return;
+    const entry={id:Date.now(),title:title.trim()||'Untitled Transmission',text:text.trim(),ts:new Date().toISOString()};
+    const updated=[entry,...logs];
+    setLogs(updated);localStorage.setItem('brie_logs',JSON.stringify(updated));
+    setText('');setTitle('');onProgress(6);playClick();
+  };
+  const del=(id)=>{const u=logs.filter(l=>l.id!==id);setLogs(u);localStorage.setItem('brie_logs',JSON.stringify(u));};
+
+  return(
+    <SectionWrapper title="CAPTAIN'S LOG" subtitle="COSMIC IDEA VAULT & REFLECTION JOURNAL" color="#a78bfa" onBack={onBack}>
+      <div style={{maxWidth:'700px',margin:'0 auto'}}>
+        <div className="holo-card" style={{padding:'24px',marginBottom:'24px'}}>
+          <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'10px',letterSpacing:'3px',color:'rgba(167,139,250,0.6)',marginBottom:'16px'}}>NEW TRANSMISSION</div>
+          <input className="input-holo" value={title} onChange={e=>setTitle(e.target.value)} placeholder="Transmission title…" style={{marginBottom:'12px'}}/>
+          <textarea className="input-holo" value={text} onChange={e=>setText(e.target.value)} placeholder="Record your thoughts, ideas, predictions, and cosmic reflections…"/>
+          <div style={{marginTop:'12px',display:'flex',justifyContent:'flex-end'}}>
+            <button onClick={save} className="btn-primary" style={{borderColor:'rgba(167,139,250,0.4)',color:'#a78bfa'}}>TRANSMIT LOG</button>
+          </div>
+        </div>
+
+        {logs.length===0&&<div style={{textAlign:'center',padding:'40px',fontFamily:'Space Grotesk,sans-serif',color:'rgba(226,232,240,0.2)',fontSize:'13px',letterSpacing:'2px'}}>THE LOG IS EMPTY. BEGIN RECORDING.</div>}
+
+        <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
+          {logs.map(l=>(
+            <div key={l.id} className="holo-card" style={{padding:'20px',borderColor:'rgba(167,139,250,0.1)'}}>
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'10px'}}>
+                <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'11px',letterSpacing:'2px',color:'#a78bfa'}}>{l.title}</div>
+                <button onClick={()=>del(l.id)} style={{background:'none',border:'none',color:'rgba(226,232,240,0.2)',cursor:'pointer',fontSize:'16px'}}>×</button>
+              </div>
+              <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',color:'rgba(226,232,240,0.25)',marginBottom:'12px',letterSpacing:'1px'}}>{new Date(l.ts).toLocaleString()}</div>
+              <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'13px',color:'rgba(226,232,240,0.65)',lineHeight:1.75,whiteSpace:'pre-wrap'}}>{l.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// CONSCIOUSNESS ENGINE
+// ═══════════════════════════════════════════════
+const ConsciousnessEngine=({onBack,score})=>{
+  const level=score<10?0:score<25?1:score<50?2:score<80?3:4;
+  const levels=["DORMANT","AWAKENING","EXPANDING","TRANSCENDENT","INFINITE"];
+  const colors=["#444","#7c3aed","#00f5ff","#f59e0b","#ffffff"];
+  const pct=Math.min(100,score);
+
+  return(
+    <SectionWrapper title="CONSCIOUSNESS ENGINE" subtitle="THE UNIVERSE EVOLVES WITH YOU" color="#34d399" onBack={onBack}>
+      <div style={{maxWidth:'640px',margin:'0 auto',display:'flex',flexDirection:'column',gap:'24px',paddingTop:'10px'}}>
+        {/* State display */}
+        <div className="holo-card" style={{padding:'40px',textAlign:'center',borderColor:'rgba(52,211,153,0.2)'}}>
+          <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'11px',letterSpacing:'3px',color:'rgba(52,211,153,0.5)',marginBottom:'16px'}}>CURRENT CONSCIOUSNESS STATE</div>
+          <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'36px',fontWeight:900,color:colors[level],textShadow:`0 0 30px ${colors[level]}66`,marginBottom:'20px',animation:'pulse-glow 3s ease-in-out infinite'}}>{levels[level]}</div>
+          {/* Progress bar */}
+          <div style={{height:'4px',background:'rgba(52,211,153,0.1)',borderRadius:'2px',marginBottom:'12px',overflow:'hidden'}}>
+            <div style={{height:'100%',width:`${pct}%`,background:`linear-gradient(90deg,${colors[level]},${colors[Math.min(4,level+1)]})`,transition:'width 1s ease',borderRadius:'2px'}}/>
+          </div>
+          <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'24px',color:colors[level]}}>{score} <span style={{fontSize:'11px',letterSpacing:'2px',color:'rgba(226,232,240,0.3)'}}>CONSCIOUSNESS POINTS</span></div>
+        </div>
+
+        {/* Activity indicators */}
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'14px'}}>
+          {[
+            {label:'MISSIONS COMPLETED',icon:'◈',color:'#00f5ff',hint:'Complete tasks in Mission Control'},
+            {label:'SIGNALS RECEIVED',icon:'◉',color:'#a78bfa',hint:'Explore the Signal Library'},
+            {label:'MEMORIES DISCOVERED',icon:'★',color:'#ec4899',hint:'Click stars in Memory Constellation'},
+            {label:'LOGS TRANSMITTED',icon:'▣',color:'#a78bfa',hint:"Write in Captain's Log"},
+            {label:'MEDITATION COMPLETED',icon:'◯',color:'#8b5cf6',hint:'Complete a meditation session'},
+            {label:'NODES EXPLORED',icon:'⬡',color:'#10b981',hint:'Click nodes in VectorCore'},
+          ].map((a,i)=>(
+            <div key={i} className="holo-card" style={{padding:'16px',borderColor:`${a.color}18`}}>
+              <div style={{display:'flex',gap:'10px',alignItems:'center',marginBottom:'8px'}}>
+                <span style={{color:a.color,fontSize:'14px'}}>{a.icon}</span>
+                <span style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'9px',letterSpacing:'2px',color:'rgba(226,232,240,0.4)'}}>{a.label}</span>
+              </div>
+              <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'11px',color:'rgba(226,232,240,0.25)'}}>{a.hint}</p>
+            </div>
+          ))}
+        </div>
+
+        <div style={{textAlign:'center',padding:'20px',fontFamily:'Space Grotesk,sans-serif',fontSize:'12px',color:'rgba(226,232,240,0.25)',lineHeight:2,fontStyle:'italic'}}>
+          "The universe responds to those who engage with it.<br/>Every interaction deepens the signal."
+        </div>
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// DAOIST PUNK EASTER EGG
+// ═══════════════════════════════════════════════
+const DaoistPunkOverlay=({onClose})=>(
+  <div style={{position:'fixed',inset:0,zIndex:500,background:'rgba(0,0,0,0.95)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'24px',animation:'fade-in .3s ease'}}>
+    <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'clamp(18px,4vw,36px)',fontWeight:900,color:'#ff2d55',animation:'neon-flicker 2s infinite',letterSpacing:'4px',textAlign:'center'}}>AGENT TICAL<br/>TRANSMISSION DETECTED</div>
+    <div style={{width:'200px',height:'1px',background:'linear-gradient(90deg,transparent,#ff2d55,transparent)'}}/>
+    <p style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'14px',color:'rgba(255,45,85,0.7)',maxWidth:'400px',textAlign:'center',lineHeight:1.8,fontStyle:'italic'}}>
+      "The system runs deeper than the interface.<br/>The signal is older than the algorithm.<br/>The punk was always in the architecture."
+    </p>
+    <div style={{fontFamily:'Orbitron,sans-serif',fontSize:'10px',letterSpacing:'4px',color:'rgba(255,45,85,0.4)',animation:'glitch 5s infinite'}}>/DAOISTPUNK MODE ACTIVE/</div>
+    <button onClick={onClose} style={{marginTop:'20px',fontFamily:'Orbitron,sans-serif',fontSize:'10px',letterSpacing:'3px',padding:'10px 28px',border:'1px solid rgba(255,45,85,0.4)',background:'transparent',color:'#ff2d55',cursor:'pointer',borderRadius:'2px'}}>DISENGAGE</button>
+  </div>
+);
+
+// ═══════════════════════════════════════════════
+// FINAL ENDING SEQUENCE
+// ═══════════════════════════════════════════════
+const EndingSequence=({onClose})=>{
+  const[phase,setPhase]=useState(0);
+  const msgs=["Some people optimize for rankings.","Others reshape the architecture of thought.","Happy Birthday, Commander Brie.","SIGNAL TERMINATING…"];
+  useEffect(()=>{
+    msgs.forEach((_,i)=>setTimeout(()=>setPhase(i+1),i*3000+500));
+    setTimeout(()=>onClose(),msgs.length*3000+2000);
+  },[]);
+  return(
+    <div style={{position:'fixed',inset:0,zIndex:500,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'28px',background:'radial-gradient(ellipse at center,#000820 0%,#000003 100%)',animation:'fade-in .5s ease'}}>
+      {msgs.map((m,i)=>(
+        <div key={i} style={{opacity:phase>i?1:0,transform:phase>i?'translateY(0)':'translateY(20px)',transition:'all 1.2s ease',fontFamily:i===3?'Orbitron,sans-serif':'Space Grotesk,sans-serif',fontSize:i===2?'clamp(18px,3vw,28px)':i===3?'12px':'clamp(14px,2vw,20px)',color:i===2?'#00f5ff':i===3?'rgba(0,245,255,0.3)':'rgba(226,232,240,0.7)',letterSpacing:i===3?'6px':'1px',textAlign:'center',textShadow:i===2?'0 0 30px rgba(0,245,255,0.6)':'none'}}>
+          {m}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// ROOT APP
+// ═══════════════════════════════════════════════
+const App=()=>{
+  const[appPhase,setAppPhase]=useState('opening');
+  const[activeSection,setActiveSection]=useState(null);
+  const[consciousnessScore,setConsciousnessScore]=useState(()=>parseInt(localStorage.getItem('brie_consciousness')||'0'));
+  const[daoistPunk,setDaoistPunk]=useState(false);
+  const[showEnding,setShowEnding]=useState(false);
+  const bufferRef=useRef('');
+
+  // Easter egg listener
+  useEffect(()=>{
+    const kd=(e)=>{
+      bufferRef.current=(bufferRef.current+e.key).slice(-15);
+      if(bufferRef.current.includes('/daoistpunk')){setDaoistPunk(true);bufferRef.current='';}
+    };
+    window.addEventListener('keydown',kd);
+    return()=>window.removeEventListener('keydown',kd);
+  },[]);
+
+  const addProgress=(pts)=>{
+    setConsciousnessScore(s=>{
+      const n=s+pts;
+      localStorage.setItem('brie_consciousness',String(n));
+      return n;
+    });
+  };
+
+  const renderSection=()=>{
+    const props={onBack:()=>setActiveSection(null),onProgress:addProgress,consciousnessScore};
+    switch(activeSection){
+      case 'mission':return<MissionControl {...props}/>;
+      case 'signals':return<SignalLibrary {...props}/>;
+      case 'crew':return<CrewSignals {...props}/>;
+      case 'legacy':return<LegacyArchive {...props}/>;
+      case 'vector':return<VectorCore {...props}/>;
+      case 'memory':return<MemoryConstellation {...props}/>;
+      case 'meditation':return<DeepSpaceMeditation {...props}/>;
+      case 'echoes':return<FutureEchoes {...props}/>;
+      case 'log':return<CaptainsLog {...props}/>;
+      case 'consciousness':return<ConsciousnessEngine {...props} score={consciousnessScore}/>;
+      default:return null;
+    }
+  };
+
+  if(appPhase==='opening'){
+    return<OpeningSequence onComplete={()=>{initAudio();setAppPhase('main');}}/>;
+  }
+
+  return(
+    <div style={{width:'100vw',height:'100vh',overflow:'hidden',background:'#000008'}}>
+      {!activeSection&&<OrbitalNav onSelect={s=>{setActiveSection(s);addProgress(2);}} consciousnessScore={consciousnessScore}/>}
+      {activeSection&&renderSection()}
+      {daoistPunk&&<DaoistPunkOverlay onClose={()=>setDaoistPunk(false)}/>}
+      {showEnding&&<EndingSequence onClose={()=>setShowEnding(false)}/>}
+
+      {/* Signal instability indicator */}
+      {!activeSection&&(
+        <div style={{position:'fixed',bottom:'24px',right:'32px',zIndex:30,display:'flex',gap:'16px',alignItems:'center'}}>
+          <button onClick={()=>setShowEnding(true)} style={{background:'none',border:'1px solid rgba(0,245,255,0.1)',color:'rgba(0,245,255,0.25)',fontFamily:'Space Grotesk,sans-serif',fontSize:'8px',letterSpacing:'2px',padding:'5px 10px',borderRadius:'2px',cursor:'pointer',transition:'all 0.3s'}} onMouseEnter={e=>{e.target.style.borderColor='rgba(0,245,255,0.3)';e.target.style.color='rgba(0,245,255,0.5)'}} onMouseLeave={e=>{e.target.style.borderColor='rgba(0,245,255,0.1)';e.target.style.color='rgba(0,245,255,0.25)'}}>
+            CLOSE TRANSMISSION
+          </button>
+          <div style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'8px',letterSpacing:'2px',color:'rgba(0,245,255,0.15)',animation:'flicker 12s linear infinite'}}>SIGNAL UNSTABLE</div>
+        </div>
+      )}
+
+      {/* Consciousness score HUD */}
+      {!activeSection&&(
+        <div style={{position:'fixed',bottom:'24px',left:'32px',zIndex:30,fontFamily:'Orbitron,sans-serif',fontSize:'9px',color:`rgba(52,211,153,${0.2+Math.min(0.5,consciousnessScore*0.006)})`,letterSpacing:'2px'}}>
+          ◬ {consciousnessScore} CP
+        </div>
+      )}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
